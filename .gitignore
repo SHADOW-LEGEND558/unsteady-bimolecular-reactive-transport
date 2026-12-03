@@ -1,7 +1,7 @@
 *.gif
 !Results/demo_simulation.gif
-!Results/Domain.png
 *.png
+!Results/Domain.png
 *.jpg
 *.jpeg
 *.svg
