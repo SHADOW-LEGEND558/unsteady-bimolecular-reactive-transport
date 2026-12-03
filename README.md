@@ -8,6 +8,12 @@ A modular, finite-volume 2D Computational Fluid Dynamics (CFD) solver for unstea
   <img src="Results/demo_simulation.gif" alt="Simulation Preview" width="700">
 </p>
 
+## Problem Domain & Boundary Conditions
+
+<p align="center">
+  <img src="Results/Domain.png" alt="Computational Domain and Boundary Conditions" width="700">
+</p>
+
 ---
 
 ## Features
