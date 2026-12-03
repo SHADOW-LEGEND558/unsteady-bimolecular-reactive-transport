@@ -67,8 +67,8 @@ where $Pe$ is the Péclet number and $Da$ is the Damköhler number.
 Clone the repository and install the required scientific Python dependencies:
 
 ```bash
-git clone https://github.com/your-username/2d-adr-cfd-solver.git
-cd 2d-adr-cfd-solver
+git clone https://github.com/SHADOW-LEGEND558/unsteady-bimolecular-reactive-transport.git
+cd unsteady-bimolecular-reactive-transport
 pip install numpy scipy matplotlib
 ```
 
@@ -114,8 +114,8 @@ plot_species_contours(results, target_times=(1.0, 5.0, 20.0), save_path="contour
 
 ## Numerical Guidelines
 
-* **Grid Resolution & Cell Péclet Criterion:** When using Central Differencing (`conv_scheme="central"`), ensure the cell Péclet number satisfies $Pe_{\Delta x} = \bar{u}_{\max} Pe \, \Delta \bar{x} < 2$ to avoid non-physical spatial oscillations. For $\text{Pe} \le 100$ on $\bar{L}_x = 5$, $N_x = 100$, $N_y = 40$ ($\Delta \bar{x} = 0.05$) keeps $\text{Pe}_{\Delta x} \le 1.25$.
-* **Advective Transit Time:** For plane Poiseuille flow ($\bar{u}_{\max} = 0.25$) over $\bar{L}_x = 5$, the characteristic channel residence time is $\bar{t}_{\text{adv}} = 20$. Setting $t_{\text{final}} \ge 25.0$ captures both transient startup and steady-state development.
+* **Grid Resolution & Cell Péclet Criterion:** When using Central Differencing (`conv_scheme="central"`), ensure the cell Péclet number satisfies $Pe_{\Delta x} = \bar{u}_{\max} Pe \, \Delta \bar{x} < 2$ to avoid non-physical spatial oscillations. For $`\text{Pe} \le 100`$ on $`\bar{L}_x = 5`$, $`N_x = 100`$, $`N_y = 40`$ ($`\Delta \bar{x} = 0.05`$) keeps $`\text{Pe}_{\Delta x} \le 1.25`$.
+* **Advective Transit Time:** For plane Poiseuille flow ($`\bar{u}_{\max} = 0.25`$) over $`\bar{L}_x = 5`$, the characteristic channel residence time is $`\bar{t}_{\text{adv}} = 20`$. Setting $`t_{\text{final}} \ge 25.0`$ captures both transient startup and steady-state development.
 * **Mesh Independence Logic:** The mesh independence is determined by calculating the percentage change of a parameter in the domain for increasing spatial and temporal resolution until it is less than the prescribed tolerance. This is done seperately for each x,y and time dimension to ensure grid independence in all dimensions. The chosen parameter is the global reaction rate $R_g$. 
 
 ---
